@@ -3,7 +3,7 @@ import PropertyFilters from "../components/PropertyFilters";
 import Pagination from "../components/Pagination";
 import { fetchProperties } from "../api/client";
 import { useState, useEffect } from "react";
-
+import { useNavigate } from "react-router-dom";
 
 function ListingsPage() {
 
@@ -36,6 +36,12 @@ function ListingsPage() {
     //Filter variables
     //const [clickID, setClickID] = useState(false);
     const [searchTrigger, setSearchTrigger] = useState(0);
+
+    //Navigating to other pages
+    const navigate = useNavigate();
+    function navigateToDetailsPage() {
+        navigate("/property/:id")
+    }
 
 
     useEffect(() => {
@@ -127,7 +133,7 @@ function ListingsPage() {
 
             <div>Showing {(currentPage - 1) * itemsPerPage + 1}-{properties.length} of {total} properties</div>
 
-            <div onClick={() => console.log("Clicked a property")} className="cursor-pointer">
+            <div onClick={navigateToDetailsPage} className="cursor-pointer">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
                     {properties.map((prop) => (
                         <PropertyCard key={prop.id} property={prop} />
@@ -146,7 +152,7 @@ function ListingsPage() {
 
             <div>Showing {(currentPage - 1) * itemsPerPage + 1}-{((currentPage - 1) * itemsPerPage + properties.length)} of {total} properties</div>
 
-            <div onClick={() => console.log("Clicked a property")} className="cursor-pointer">
+            <div onClick={navigateToDetailsPage} className="cursor-pointer">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
                     {properties.map((prop) => (
                         <PropertyCard key={prop.id} property={prop} />

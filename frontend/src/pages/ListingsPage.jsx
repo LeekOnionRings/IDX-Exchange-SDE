@@ -4,6 +4,7 @@ import Pagination from "../components/Pagination";
 import { fetchProperties } from "../api/client";
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import PropertyImageCarousel from "../components/PropertyImageCarousel";
 
 function ListingsPage() {
 
@@ -138,15 +139,28 @@ function ListingsPage() {
             <div>Showing {(currentPage - 1) * itemsPerPage + 1}-{properties.length} of {total} properties</div>
             
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                    {properties.map((prop) => (
+                    {properties.map((prop) => {
+
+                        let photoArray = [];
+                        try{
+                            photoArray = JSON.parse(prop.L_Photos ?? "[]");
+                            photoArray = photoArray.filter(
+                                (src) => typeof src === "string" && !src.includes("DOCUMENT-Pdf")
+                            );
+                        } catch(e) {
+                            console.error("Invalid L_Photos JSON: ", e);
+                        }
+
+                        return(
                         <div 
                             key={prop.id}
                             onClick={() => navigateToDetailsPage(prop.L_ListingID, prop)} 
                             className="cursor-pointer"
                         >
-                            <PropertyCard property={prop} />
+                            <PropertyImageCarousel property={prop} images={photoArray}></PropertyImageCarousel>
                         </div>
-                    ))}
+                        );
+                    })}
                 </div>
 
             </>
@@ -161,14 +175,29 @@ function ListingsPage() {
             <div>Showing {(currentPage - 1) * itemsPerPage + 1}-{((currentPage - 1) * itemsPerPage + properties.length)} of {total} properties</div>
             
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                    {properties.map((prop) => (
+                    {properties.map((prop) => {
+
+                        let photoArray = [];
+                        try{
+                            photoArray = JSON.parse(prop.L_Photos ?? "[]");
+                            photoArray = photoArray.filter(
+                                (src) => typeof src === "string" && !src.includes("DOCUMENT-Pdf")
+                            );
+                        } catch(e) {
+                            console.error("Invalid L_Photos JSON: ", e);
+                        }
+
+                        return(
                         <div 
                             key={prop.id}
                             onClick={() => navigateToDetailsPage(prop.L_ListingID, prop)} 
-                            className="cursor-pointer">
-                            <PropertyCard  property={prop} />
+                            className="cursor-pointer"
+                        >
+                            <PropertyImageCarousel property={prop} images={photoArray}></PropertyImageCarousel>
                         </div>
-                    ))}
+                        );
+
+                    })}
                 </div>
             
             <Pagination currentPage={currentPage} totalPages={allPages} onPageChange={onPageChange} setIsPaginationHidden={setIsPaginationHidden}></Pagination>

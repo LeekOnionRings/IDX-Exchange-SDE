@@ -18,26 +18,29 @@ function PropertyDetailPage() {
         }
 
         async function loadFunction() {
-                try {
+            try {
         
-                    setLoadingState(true);
-                    setErrorState(null);
+                setLoadingState(true);
+                setErrorState(null);
         
-                    //Retrieves property detail
-                    const data = await fetchPropertyDetail(id);
-                    if(!data) {
-                        throw new Error("No data returned from fetchPropertyDetail!");
-                    }
-                    setProperty(data);
+                //Retrieves property detail
+                const data = await fetchPropertyDetail(id);
+                if(!data) {
+                    throw new Error("No data returned from fetchPropertyDetail!");
+                }
+                
+                setProperty(data);
         
-                    } catch(error) {
-                        setErrorState("Can't load property details :(", error);
-                    } finally {
-                        setLoadingState(false);
-                    }
-                }   
-                loadFunction();
-    }, [id, property]);
+            } catch(error) {
+                setErrorState("Can't load property details :(", error);
+            } finally {
+                setLoadingState(false);
+            }
+        }   
+                
+        loadFunction();
+
+    }, [id]);
 
 
     if(loadingState) return <div>LOADING...</div>
@@ -51,6 +54,9 @@ function PropertyDetailPage() {
 
     return(
         <>
+
+            <div className="wholePage bg-rose-200 text-black">
+
             <h1>Property ID: {id}</h1>
 
             <h2>PropertyImageGallery component will go here</h2>
@@ -71,6 +77,8 @@ function PropertyDetailPage() {
             <div>(PLACEHOLDER PROPERTY DETAILS)</div>
 
             <div>(PLACEHOLDER OPEN HOUSES)</div>
+
+            </div>
         </>
     )
 

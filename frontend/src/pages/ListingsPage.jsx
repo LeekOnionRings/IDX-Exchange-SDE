@@ -39,8 +39,12 @@ function ListingsPage() {
 
     //Navigating to other pages
     const navigate = useNavigate();
-    const navigateToDetailsPage = (id) => {
-        navigate(`/property/${id}`);
+    const navigateToDetailsPage = (id, prop) => {
+        navigate(`/property/${id}`, 
+            {state: {
+                propertyDetails: prop
+            }}
+        );
     }
 
 
@@ -105,7 +109,7 @@ function ListingsPage() {
     if(errorState) return (
         <>
         <PropertyFilters query={query} setQuery={setQuery} setSearchTrigger={setSearchTrigger} setCurrentPage={setCurrentPage}></PropertyFilters>
-        <div>ERROR: {errorState}</div>
+        <div className="text-red-300">ERROR: {errorState}</div>
         <div>Please enter valid input!</div>
         </>
     )
@@ -137,7 +141,7 @@ function ListingsPage() {
                     {properties.map((prop) => (
                         <div 
                             key={prop.id}
-                            onClick={() => navigateToDetailsPage(prop.L_ListingID)} 
+                            onClick={() => navigateToDetailsPage(prop.L_ListingID, prop)} 
                             className="cursor-pointer"
                         >
                             <PropertyCard property={prop} />
@@ -160,7 +164,7 @@ function ListingsPage() {
                     {properties.map((prop) => (
                         <div 
                             key={prop.id}
-                            onClick={() => navigateToDetailsPage(prop.L_ListingID)} 
+                            onClick={() => navigateToDetailsPage(prop.L_ListingID, prop)} 
                             className="cursor-pointer">
                             <PropertyCard  property={prop} />
                         </div>

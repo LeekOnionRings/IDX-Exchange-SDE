@@ -1,7 +1,11 @@
+import { useParams } from "react-router-dom";
+
 function PropertyDetailPage() {
 
+    const { id } = useParams();
+
     return(
-        <div>HELLO WORLD</div>
+        <h1>HELLO WORLD! Property ID: {id}</h1>
     )
 
 }

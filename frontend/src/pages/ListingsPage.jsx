@@ -39,8 +39,8 @@ function ListingsPage() {
 
     //Navigating to other pages
     const navigate = useNavigate();
-    function navigateToDetailsPage() {
-        navigate("/property/:id")
+    const navigateToDetailsPage = (id) => {
+        navigate(`/property/${id}`);
     }
 
 
@@ -132,14 +132,18 @@ function ListingsPage() {
             <PropertyFilters query={query} setQuery={setQuery} setSearchTrigger={setSearchTrigger} setCurrentPage={setCurrentPage}></PropertyFilters>
 
             <div>Showing {(currentPage - 1) * itemsPerPage + 1}-{properties.length} of {total} properties</div>
-
-            <div onClick={navigateToDetailsPage} className="cursor-pointer">
+            
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
                     {properties.map((prop) => (
-                        <PropertyCard key={prop.id} property={prop} />
+                        <div 
+                            key={prop.id}
+                            onClick={() => navigateToDetailsPage(prop.L_ListingID)} 
+                            className="cursor-pointer"
+                        >
+                            <PropertyCard property={prop} />
+                        </div>
                     ))}
                 </div>
-            </div>
 
             </>
         )} 
@@ -151,15 +155,18 @@ function ListingsPage() {
             <PropertyFilters query={query} setQuery={setQuery} setSearchTrigger={setSearchTrigger} setCurrentPage={setCurrentPage}></PropertyFilters>
 
             <div>Showing {(currentPage - 1) * itemsPerPage + 1}-{((currentPage - 1) * itemsPerPage + properties.length)} of {total} properties</div>
-
-            <div onClick={navigateToDetailsPage} className="cursor-pointer">
+            
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
                     {properties.map((prop) => (
-                        <PropertyCard key={prop.id} property={prop} />
+                        <div 
+                            key={prop.id}
+                            onClick={() => navigateToDetailsPage(prop.L_ListingID)} 
+                            className="cursor-pointer">
+                            <PropertyCard  property={prop} />
+                        </div>
                     ))}
                 </div>
-            </div>
-
+            
             <Pagination currentPage={currentPage} totalPages={allPages} onPageChange={onPageChange} setIsPaginationHidden={setIsPaginationHidden}></Pagination>
 
             </>

@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useParams, useLocation } from "react-router-dom";
 import { fetchPropertyDetail } from "../api/client";
+import PropertyImageGallery from "../components/PropertyImageGallery";
 
 function PropertyDetailPage() {
 
@@ -57,11 +58,9 @@ function PropertyDetailPage() {
 
             <div className="wholePage bg-rose-200 text-black">
 
-            <h1>Property ID: {id}</h1>
+            <PropertyImageGallery property={property} images={property.L_Photos}></PropertyImageGallery>
 
-            <h2>PropertyImageGallery component will go here</h2>
-
-            <div>Price: ${property.L_SystemPrice}</div>
+            <div className="mt-10">Price: ${property.L_SystemPrice}</div>
             <div>Address: {property.L_Address}</div>
 
             <div className="flex flex-col">
@@ -73,10 +72,6 @@ function PropertyDetailPage() {
             </div>
 
             <div>Description: {property.L_Remarks}</div>
-
-            <div>(PLACEHOLDER PROPERTY DETAILS)</div>
-
-            <div>(PLACEHOLDER OPEN HOUSES)</div>
 
             </div>
         </>

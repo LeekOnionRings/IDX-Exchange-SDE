@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useParams, useLocation } from "react-router-dom";
 import { fetchPropertyDetail } from "../api/client";
 import PropertyImageGallery from "../components/PropertyImageGallery";
+import PropertyMap from "../components/PropertyMap";
 
 function PropertyDetailPage() {
 
@@ -72,6 +73,8 @@ function PropertyDetailPage() {
             </div>
 
             <div>Description: {property.L_Remarks}</div>
+
+            <PropertyMap lat={property.LMD_MP_Latitude} long={property.LMD_MP_Longitude}></PropertyMap>
 
             </div>
         </>

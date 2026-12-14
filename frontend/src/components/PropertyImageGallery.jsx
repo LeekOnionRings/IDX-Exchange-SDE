@@ -94,6 +94,11 @@ function PropertyImageGallery({ property, images }) {
                 <div
                     className="flex fixed inset-0 bg-black/80 items-center justify-center"
                     onClick={closeLightbox}
+                    onKeyDown={(e) => {
+                        if(e.key === "Escape") {
+                            closeLightbox();
+                        }
+                    }}
                 >
                     <img 
                         src={mainImage}

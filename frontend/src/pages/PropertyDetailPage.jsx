@@ -3,6 +3,7 @@ import { useParams, useLocation } from "react-router-dom";
 import { fetchPropertyDetail } from "../api/client";
 import PropertyImageGallery from "../components/PropertyImageGallery";
 import PropertyMap from "../components/PropertyMap";
+import OpenHouseDisplay from "../components/OpenHouseDisplay";
 
 function PropertyDetailPage() {
 
@@ -59,25 +60,34 @@ function PropertyDetailPage() {
 
             <div className="wholePage bg-rose-200 text-black">
 
-            <PropertyImageGallery property={property} images={property.L_Photos}></PropertyImageGallery>
+                <PropertyImageGallery property={property} images={property.L_Photos}></PropertyImageGallery>
 
-            <div className="mt-10">Price: ${property.L_SystemPrice}</div>
-            <div>Address: {property.L_Address}</div>
+                <div className="mt-10">Price: ${property.L_SystemPrice}</div>
+                <div>Address: {property.L_Address}</div>
 
-            <div className="flex flex-col">
-                STATS:
-                <div>Beds: {property.L_Keyword2}</div>
-                <div>Baths: {parseInt(property.LM_Dec_3)}</div>
-                <div>{property.LM_Int2_3} sq ft</div>
-                <div>Year built: {property.YearBuilt}</div>
-            </div>
+                <div className="flex flex-col">
+                    STATS:
+                    <div>Beds: {property.L_Keyword2}</div>
+                    <div>Baths: {parseInt(property.LM_Dec_3)}</div>
+                    <div>{property.LM_Int2_3} sq ft</div>
+                    <div>Year built: {property.YearBuilt}</div>
+                </div>
 
-            <div>Description: {property.L_Remarks}</div>
+                <div>Description: {property.L_Remarks}</div>
 
-            <PropertyMap lat={property.LMD_MP_Latitude} long={property.LMD_MP_Longitude}></PropertyMap>
+                {/*Only render map if there are coordinates*/}
+                {property.LMD_MP_Latitude && property.LMD_MP_Longitude && (
+                    <>
+                        <PropertyMap lati={property.LMD_MP_Latitude} longi={property.LMD_MP_Longitude}></PropertyMap>
+                    </>
+                )} 
+
+                <OpenHouseDisplay></OpenHouseDisplay>   
+
 
             </div>
         </>
+
     )
 
 }

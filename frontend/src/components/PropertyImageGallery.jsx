@@ -20,21 +20,16 @@ function PropertyImageGallery({ property, images }) {
         console.error("Invalid L_Photos JSON: ", e);
     }
 
-    //Main image
-    const [mainImage, setMainImage] = useState(
-        photoArray.length > 0 ? photoArray[0] : placeholderImage
-    )
-
     const [isLightboxOpen, setIsLightboxOpen] = useState(false);
     const openLightbox = () => setIsLightboxOpen(true);
     const closeLightbox = () => setIsLightboxOpen(false);
 
+    //Main image
     const [current, setCurrent] = useState(0);
     const imageCount = photoArray.length;
+    const mainImage = photoArray[current] || placeholderImage;
 
     //Navigation buttons after opening lightbox
-    const canGoPrev = current > 0;
-    const canGoNext = current < imageCount - 1;
     const prevButtonPressed = () => {
         setCurrent((curr) => (curr === 0 ? imageCount - 1 : curr - 1));
     }
@@ -43,10 +38,27 @@ function PropertyImageGallery({ property, images }) {
     }
 
     useEffect(() => {
-        if(photoArray[current]) {
-            setMainImage(photoArray[current]);
+
+        if(!isLightboxOpen) return;
+
+        const handleKeyDown = (e) => {
+            if(e.key === "Escape") {
+                closeLightbox();
+            }
+            if(e.key === "ArrowLeft") {
+                prevButtonPressed();
+            }
+            if(e.key === "ArrowRight") {
+                nextButtonPressed();
+            }
         }
-    }, [current, photoArray])
+
+        window.addEventListener("keydown", handleKeyDown);
+        return () => {
+            window.removeEventListener("keydown", handleKeyDown);
+        };
+
+    }, [isLightboxOpen, current, imageCount])
 
 
     return(
@@ -56,8 +68,8 @@ function PropertyImageGallery({ property, images }) {
             <img 
                 src={mainImage ? mainImage : placeholderImage}
                 onError={onImageError}
-                className="flex border mx-10 my-10 justify-center items-center cursor-pointer"
-                onClick={() => openLightbox(mainImage)}
+                className="flex border w-150 h-150 mx-auto my-auto justify-center items-center cursor-pointer"
+                onClick={openLightbox}
             ></img>
 
             {/*Thumbnail Strip*/}
@@ -72,11 +84,7 @@ function PropertyImageGallery({ property, images }) {
                                 className={`h-20 w-20 object-cover cursor-pointer border ${
                                     index === current ? "border-primary" : "border-gray-300"
                                 }`}
-                                onClick={() => {
-                                        setCurrent(index);
-                                        setMainImage(src);
-                                    }
-                                }
+                                onClick={() => {setCurrent(index)}}
                             >
                             </img>
                         ))}
@@ -94,15 +102,11 @@ function PropertyImageGallery({ property, images }) {
                 <div
                     className="flex fixed inset-0 bg-black/80 items-center justify-center"
                     onClick={closeLightbox}
-                    onKeyDown={(e) => {
-                        if(e.key === "Escape") {
-                            closeLightbox();
-                        }
-                    }}
                 >
                     <img 
                         src={mainImage}
                         className="max-w-screen max-h-screen object-contain"
+                        onClick={(e) => e.stopPropagation()}
                     ></img>
 
                     <button 
@@ -111,7 +115,7 @@ function PropertyImageGallery({ property, images }) {
                             e.stopPropagation();
                             prevButtonPressed();
                         }}
-                        disabled={!canGoPrev}
+                        disabled={imageCount <= 1}
                     >
                         <ChevronLeft size={40}></ChevronLeft>
                     </button>
@@ -121,7 +125,7 @@ function PropertyImageGallery({ property, images }) {
                             e.stopPropagation();
                             nextButtonPressed();
                         }}
-                        disabled={!canGoNext}
+                        disabled={imageCount <= 1}
                     >
                         <ChevronRight size={40}></ChevronRight>
                     </button>

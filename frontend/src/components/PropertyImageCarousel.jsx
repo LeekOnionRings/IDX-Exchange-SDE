@@ -40,9 +40,9 @@ function PropertyImageCarousel({ property, images }) {
 
                 <PropertyCard property={propertyWithCurrentImage}></PropertyCard>
 
-                <div className="absolute inset-0 flex items-center justify-between p-4">
+                <div className="absolute inset-0 flex items-center justify-between p-4 pointer-events-none">
                     <button 
-                        className="p-1 rounded-full shadow bg-white-100 hover:bg-white"
+                        className="p-1 rounded-full shadow bg-white-100 hover:bg-white pointer-events-auto"
                         onClick={(e) => {
                             e.stopPropagation();
                             prevButtonPressed();
@@ -52,7 +52,7 @@ function PropertyImageCarousel({ property, images }) {
                         <ChevronLeft size={40}></ChevronLeft>
                     </button>
                     <button 
-                        className="p-1 rounded-full shadow bg-white-100 hover:bg-white"
+                        className="p-1 rounded-full shadow bg-white-100 hover:bg-white pointer-events-auto"
                         onClick={(e) => {
                             e.stopPropagation();
                             nextButtonPressed();

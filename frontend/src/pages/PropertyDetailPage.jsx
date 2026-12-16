@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useParams, useLocation } from "react-router-dom";
-import { fetchPropertyDetail } from "../api/client";
+import { fetchOpenHouses, fetchPropertyDetail } from "../api/client";
 import PropertyImageGallery from "../components/PropertyImageGallery";
 import PropertyMap from "../components/PropertyMap";
 import OpenHouseDisplay from "../components/OpenHouseDisplay";
@@ -11,6 +11,7 @@ function PropertyDetailPage() {
     const passedProperty = useLocation().state?.propertyDetails;
 
     const [property, setProperty] = useState(passedProperty);
+    const [openhouse, setOpenhouse] = useState([]);
     const [loadingState, setLoadingState] = useState(!passedProperty);
     const [errorState, setErrorState] = useState(null);
 
@@ -31,8 +32,15 @@ function PropertyDetailPage() {
                 if(!data) {
                     throw new Error("No data returned from fetchPropertyDetail!");
                 }
+
+                //Retrieves open house information
+                const openHouseData = await fetchOpenHouses(id);
+                if(!openHouseData) {
+                    throw new Error("No data returned from fetchOpenHouses!");
+                }
                 
                 setProperty(data);
+                setOpenhouse(openHouseData);
         
             } catch(error) {
                 setErrorState("Can't load property details :(", error);
@@ -58,22 +66,47 @@ function PropertyDetailPage() {
     return(
         <>
 
-            <div className="wholePage bg-rose-200 text-black">
+            <div className="whole-property-details-page bg-rose-200 text-black">
 
                 <PropertyImageGallery property={property} images={property.L_Photos}></PropertyImageGallery>
 
-                <div className="mt-10">Price: ${property.L_SystemPrice}</div>
-                <div>Address: {property.L_Address}</div>
+                <div className="property-text-padding pl-5 pr-5">
+                    <div className="property-price-and-address mt-10 text-2xl text-center">
+                        <div className="text-left inline-block">
+                            <div>Price: ${property.L_SystemPrice}</div>
+                            <div>Address: {property.L_Address}</div> 
+                        </div>
+                    </div>
 
-                <div className="flex flex-col">
-                    STATS:
-                    <div>Beds: {property.L_Keyword2}</div>
-                    <div>Baths: {parseInt(property.LM_Dec_3)}</div>
-                    <div>{property.LM_Int2_3} sq ft</div>
-                    <div>Year built: {property.YearBuilt}</div>
+                    <div className="property-stats flex flex-col mt-10">
+                        <div className="font-bold">Stats</div>
+                        <div className="text-left mx-auto">
+                            <div>Beds: {property.L_Keyword2}</div>
+                            <div>Baths: {parseInt(property.LM_Dec_3)}</div>
+                            <div>{property.LM_Int2_3} sq ft</div>
+                            <div>Year built: {property.YearBuilt}</div>
+                        </div>
+                    </div>
+
+                    <div className="property-description mt-10">
+                        <div className="font-bold">Description</div>
+                        <div className="text-left">{property.L_Remarks || "N/A"}</div>
+                    </div>
+
+                    <div className="property-details mt-10">
+                        <div className="font-bold">Property Details</div>
+                        <div className="text-left inline-block">
+                            <div>Property Type: {property.L_Type_ || "N/A"}</div>
+                            <div>Status: {property.L_Status || "N/A"}</div>
+                            <div>Lot Size: {property.LotSizeAcres || "N/A"} acres</div>
+                            <div>Stories: {property.StoriesTotal || "N/A"}</div>
+                            <div>Heating: {property.Heating || "N/A"}</div>
+                            <div>Cooling: {property.Cooling || "N/A"}</div>
+                            <div>Listing Agent: {property.ListAgentFullName || "N/A"}</div>
+                            <div>Organization: {property.LO1_OrganizationName || "N/A"}</div>
+                        </div>
+                    </div>
                 </div>
-
-                <div>Description: {property.L_Remarks}</div>
 
                 {/*Only render map if there are coordinates*/}
                 {property.LMD_MP_Latitude && property.LMD_MP_Longitude && (
@@ -82,7 +115,15 @@ function PropertyDetailPage() {
                     </>
                 )} 
 
-                <OpenHouseDisplay></OpenHouseDisplay>   
+               
+                {openhouse.length > 0 ? (
+                    <div className="property-openhouse mt-20 mb-20">
+                        <div className="font-bold mb-5">OPEN HOUSE INFORMATION</div>
+                            <OpenHouseDisplay openhouse={openhouse[0]}></OpenHouseDisplay>
+                    </div>
+                ) : (
+                    <div className="property-no-openhouse mt-20 mb-20 font-bold">No open houses scheduled</div>
+                )}
 
 
             </div>

@@ -68,7 +68,7 @@ function PropertyImageGallery({ property, images }) {
             <img 
                 src={mainImage ? mainImage : placeholderImage}
                 onError={onImageError}
-                className="flex border w-150 h-150 mx-auto my-auto justify-center items-center cursor-pointer"
+                className="flex border w-150 h-150 mt-20 mx-auto my-auto justify-center items-center cursor-pointer"
                 onClick={openLightbox}
             ></img>
 

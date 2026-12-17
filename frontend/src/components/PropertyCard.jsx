@@ -18,7 +18,7 @@ function PropertyCard({property}) {
 
             //Makes sure broken files with DOCUMENT-Pdf in their links do not display
             if(typeof tempFirst === "string" && tempFirst.includes("DOCUMENT-Pdf")) {
-                tempFirst = "[]";
+                tempFirst = "";
             }
 
             firstImage = tempFirst;

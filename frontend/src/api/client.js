@@ -1,7 +1,7 @@
 const BASE_API = "/api";
 
 
-export async function fetchProperties(params = {}) { //params? api url?
+export async function fetchProperties(params = {}) { 
     
     try {
 

@@ -53,7 +53,6 @@ propertiesRouter.get('/:id', async (req, res) => {
 
         const ID = req.params.id;
 
-        //[Testing] Valid ID: 1118422731; Length: 55555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555; Malformed: xyz321
             //Returns 400 if ID is malformed or oversized
         if(isNaN(ID)) { return res.status(400).json({ error: "IDs must only have numbers." })}
         if(ID.length > 50) { return res.status(400).json({ error: "ID is too big." })}
@@ -140,10 +139,7 @@ propertiesRouter.get('/', async (req, res) => {
 
             if(isNaN(req.query.beds) || req.query.beds < 0) {
                 return res.status(400).json({ error: "beds must be a positive number" }) 
-            } /*else {
-                filter.push('L_Keyword2 = ?');
-                params.push(req.query.beds);
-            }*/
+            } 
 
             bedCond = req.query.beds >= 10 ? 'L_Keyword2 >= ?' : 'L_Keyword2 = ?';
             filter.push(bedCond)
@@ -155,10 +151,7 @@ propertiesRouter.get('/', async (req, res) => {
 
             if(isNaN(req.query.baths) || req.query.baths < 0) {
                 return res.status(400).json({ error: "baths must be a positive number" }) 
-            } /*else {
-                filter.push('LM_Dec_3 = ?');
-                params.push(req.query.baths);
-            }*/
+            } 
            
             bathCond = req.query.baths >= 10 ? 'LM_Dec_3 >= ?' : 'LM_Dec_3 = ?';
             filter.push(bathCond);
@@ -186,22 +179,13 @@ propertiesRouter.get('/', async (req, res) => {
         }
 
 
+        //Building where
         let where = '';
         if(filter.length > 0) {
             where = 'WHERE ' + filter.join(' AND ');
         } else {
             where = '';
         }
-
-
-        //Query performance before adding indexes (EXPLAIN)
-        let [showIndexBefore] = await pool.query(
-            `EXPLAIN ANALYZE
-            SELECT * FROM rets_property ${where}
-            ORDER BY id
-            LIMIT ? OFFSET ?;`, 
-            [...params, limit, offset]
-        )
 
 
         //Returns total count
@@ -220,28 +204,12 @@ propertiesRouter.get('/', async (req, res) => {
         );
 
 
-        //Created database indexes within MySQL Workbench
-
-
-        //Query performance after adding indexes (EXPLAIN)
-        let [showIndexAfter] = await pool.query(
-            `EXPLAIN ANALYZE
-            SELECT * 
-            FROM rets_property ${where}
-            ORDER BY id
-            LIMIT ? OFFSET ?;`, 
-            [...params, limit, offset]
-        )
-
-
         //Displays final data
         res.json({  
             total,
             limit,
             offset,
             results,
-            //showIndexBefore,
-            //showIndexAfter
         });
         
 

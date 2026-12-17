@@ -97,7 +97,6 @@ function ListingsPage() {
                 if (!ignore) {
                     setProperties(data.results);
                     setTotal(data.total);
-                    //return;
                 }
 
             } catch(error) {

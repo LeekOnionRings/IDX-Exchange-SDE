@@ -1,3 +1,5 @@
+import PropTypes from 'prop-types';
+
 function PropertyCard({property}) {
 
     const placeholderImage = "https://www.nist.gov/sites/default/files/images/2025/05/09/No%20Photo%20Available.png";
@@ -9,11 +11,11 @@ function PropertyCard({property}) {
     let firstImage = "";
     try {
         //Checks if there's a valid array and if there is, displays first photo (returns [] if property.L_Photos is null/undefined)
-        const images = JSON.parse(property.L_Photos ?? "[]");
+        const images = JSON.parse(property.L_Photos || "[]");
         //console.log(images);
         if(Array.isArray(images) && images.length > 0) {
 
-            const tempFirst = images[0];
+            let tempFirst = images[0];
 
             //Makes sure broken files with DOCUMENT-Pdf in their links do not display
             if(typeof tempFirst === "string" && tempFirst.includes("DOCUMENT-Pdf")) {
@@ -37,6 +39,7 @@ function PropertyCard({property}) {
                 src={firstImage ? firstImage : placeholderImage}
                 className="h-48 w-full object-cover"
                 onError={onImageError}
+                alt="Property"
             />
 
             <div className="flex flex-col p-3">
@@ -53,5 +56,20 @@ function PropertyCard({property}) {
     )
 
 }
+
+
+PropertyCard.propTypes = {
+    property: PropTypes.shape({
+        L_Photos: PropTypes.string,
+        L_SystemPrice: PropTypes.number,
+        L_Address: PropTypes.string,
+        L_City: PropTypes.string,
+        L_State: PropTypes.string,
+        L_Keyword2: PropTypes.number,
+        LM_Dec_3: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+        LM_Int2_3: PropTypes.number,
+    }).isRequired,
+};
+
 
 export default PropertyCard;

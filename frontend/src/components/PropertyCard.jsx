@@ -12,7 +12,6 @@ function PropertyCard({property}) {
     try {
         //Checks if there's a valid array and if there is, displays first photo (returns [] if property.L_Photos is null/undefined)
         const images = JSON.parse(property.L_Photos || "[]");
-        //console.log(images);
         if(Array.isArray(images) && images.length > 0) {
 
             let tempFirst = images[0];

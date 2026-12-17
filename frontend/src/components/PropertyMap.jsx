@@ -1,6 +1,3 @@
-import { useState } from "react";
-
-
 function PropertyMap( {lati, longi} ) {
 
     if(lati == null || longi == null || lati === "" || longi === "") {

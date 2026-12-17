@@ -81,10 +81,10 @@ function PropertyDetailPage() {
                     <div className="property-stats flex flex-col mt-10">
                         <div className="font-bold">Stats</div>
                         <div className="text-left mx-auto">
-                            <div>Beds: {property.L_Keyword2}</div>
-                            <div>Baths: {parseInt(property.LM_Dec_3)}</div>
-                            <div>{property.LM_Int2_3} sq ft</div>
-                            <div>Year built: {property.YearBuilt}</div>
+                            <div>Beds: {property.L_Keyword2 || "N/A"}</div>
+                            <div>Baths: {parseInt(property.LM_Dec_3) || "N/A"}</div>
+                            <div>{property.LM_Int2_3 || "N/A"} sq ft</div>
+                            <div>Year built: {property.YearBuilt || "N/A"}</div>
                         </div>
                     </div>
 

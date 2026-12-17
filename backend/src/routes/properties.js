@@ -4,6 +4,13 @@ import pool from '../db/db.js'
 
 const propertiesRouter = express.Router();
 
+const sortingWhiteList = {
+    price: 'L_SystemPrice',
+    beds: 'L_Keyword2',
+    dateListed: 'OnMarketDate',
+    squareFeet: 'LM_Int2_3'
+};
+
 
 //GET api/properties/:id/openhouses returns an array of the open house events for a property
     //(and open houses are ordered by date and time)
@@ -125,7 +132,6 @@ propertiesRouter.get('/', async (req, res) => {
             
         }
 
-
         //Beds / baths will have different behavior based on what the user clicks on the filter
         let bedCond = null;
         let bathCond = null;
@@ -160,6 +166,26 @@ propertiesRouter.get('/', async (req, res) => {
                 
         }
 
+        //For sorting
+        let sortColumn = 'id';
+        let sortDirection = 'ASC';
+
+        if(req.query.sortBy) {
+            if(!sortingWhiteList[req.query.sortBy]) {
+                return res.status(400).json({ error: "Invalid sortBy value!" }) 
+            }
+            sortColumn = sortingWhiteList[req.query.sortBy];
+        }
+
+        if(req.query.sortOrder) {
+            const order = req.query.sortOrder.toUpperCase();
+            if(order !== "ASC" && order !== "DESC") {
+                return res.status(400).json({ error: "sortOrder must include ASC or DESC" }) 
+            }
+            sortDirection = order;
+        }
+
+
         let where = '';
         if(filter.length > 0) {
             where = 'WHERE ' + filter.join(' AND ');
@@ -188,7 +214,7 @@ propertiesRouter.get('/', async (req, res) => {
         const [results] = await pool.query(
             `SELECT * 
             FROM rets_property ${where}
-            ORDER BY id
+            ORDER BY ${sortColumn} ${sortDirection}
             LIMIT ? OFFSET ?;`, 
             [...params, limit, offset]
         );

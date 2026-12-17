@@ -1,25 +1,41 @@
-function PropertyFilters({ query, setQuery, setSearchTrigger, setCurrentPage }) {
+import PropertySort from "./PropertySort";
 
+function PropertyFilters({ query, setQuery, setSearchTrigger, setCurrentPage, setAppliedQuery }) {
+
+    //Clicking submit changes filters and resets sorting
     const handleSubmit = async (e) => {
         e.preventDefault();
-        console.log("Button clicked");
+
+        const newQuery = {
+            ...query,
+            sortBy: '',
+            sortOrder: 'ASC'
+        }
+
+        setQuery(newQuery); 
         setCurrentPage(1);
-        //setClickID(true);
+        setAppliedQuery(newQuery); 
         setSearchTrigger((prev) => prev + 1);
     };
 
     const handleClear = () => {
-        setQuery({...query,
+
+        const clearedQuery = {...query,
             city: '',
             zipcode: '',
             minPrice: '',
             maxPrice: '',
             beds: '',
             baths: '',
-            offset: 0
-        });
+            offset: 0,
+            sortBy: '',
+            sortOrder: 'ASC'
+        };
+
+        setQuery(clearedQuery);
+        setAppliedQuery(clearedQuery);
+
         setCurrentPage(1);
-        //setClickID(true);
         setSearchTrigger((prev) => prev + 1);
     };
 
@@ -125,7 +141,6 @@ function PropertyFilters({ query, setQuery, setSearchTrigger, setCurrentPage }) 
                     </select>
                 </div>
 
-
                 <div className="flex justify-around mb-2 mt-2">
                     <button 
                         className="search-button border-2 bg-gray-200 hover:bg-sky-600"
@@ -143,6 +158,9 @@ function PropertyFilters({ query, setQuery, setSearchTrigger, setCurrentPage }) 
                         CLEAR
                     </button>
                 </div>
+
+
+                <PropertySort query={query} setQuery={setQuery} setAppliedQuery={setAppliedQuery} setCurrentPage={setCurrentPage} setSearchTrigger={setSearchTrigger}></PropertySort>
 
 
             </form>

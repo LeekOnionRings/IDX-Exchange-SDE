@@ -13,6 +13,7 @@ function ListingsPage() {
     const [loadingState, setLoadingState] = useState(true);
     const [errorState, setErrorState] = useState(null);
 
+    //Query stores user's current selections in the input fields
     const [query, setQuery] = useState({
         city: '',
         zipcode: '',
@@ -21,7 +22,23 @@ function ListingsPage() {
         beds: '',
         baths: '',
         limit: 20,
-        offset: 0
+        offset: 0,
+        sortBy: '',
+        sortOrder: 'ASC'
+    });
+
+    //The actual query used for API requests
+    const [appliedQuery, setAppliedQuery] = useState({
+        city: '',
+        zipcode: '',
+        minPrice: '',
+        maxPrice: '',
+        beds: '',
+        baths: '',
+        limit: 20,
+        offset: 0,
+        sortBy: '',
+        sortOrder: 'ASC'
     });
 
     //Pagination variables
@@ -35,7 +52,6 @@ function ListingsPage() {
     }
 
     //Filter variables
-    //const [clickID, setClickID] = useState(false);
     const [searchTrigger, setSearchTrigger] = useState(0);
 
     //Navigating to other pages
@@ -56,21 +72,20 @@ function ListingsPage() {
         async function loadFunction() {
             try {
 
-                //setClickID(false);
                 setLoadingState(true);
                 setErrorState(null);
                 setIsPaginationHidden(false);
 
                 //Cleans query so empty filter values aren't sent to API
                 const cleanedQuery = Object.fromEntries(
-                    Object.entries(query).filter(
+                    Object.entries(appliedQuery).filter(
                         ([key, value]) => 
                             value !== '' && 
                             value !== null && 
                             value !== undefined
                     )
                 );
-                cleanedQuery.limit = query.limit;
+                cleanedQuery.limit = itemsPerPage;
                 cleanedQuery.offset = (currentPage - 1) * itemsPerPage;
 
                 //Gets the properties and sets them with setProperties and setTotal
@@ -109,7 +124,7 @@ function ListingsPage() {
     if(loadingState) return <div>LOADING...</div>
     if(errorState) return (
         <>
-        <PropertyFilters query={query} setQuery={setQuery} setSearchTrigger={setSearchTrigger} setCurrentPage={setCurrentPage}></PropertyFilters>
+        <PropertyFilters query={query} setQuery={setQuery} setSearchTrigger={setSearchTrigger} setCurrentPage={setCurrentPage} setAppliedQuery={setAppliedQuery}></PropertyFilters>
         <div className="text-red-300">ERROR: {errorState}</div>
         <div>Please enter valid input!</div>
         </>
@@ -123,7 +138,7 @@ function ListingsPage() {
 
         {!loadingState && !errorState && properties.length === 0 && (
             <>
-            <PropertyFilters query={query} setQuery={setQuery} setSearchTrigger={setSearchTrigger} setCurrentPage={setCurrentPage}></PropertyFilters>
+            <PropertyFilters query={query} setQuery={setQuery} setSearchTrigger={setSearchTrigger} setCurrentPage={setCurrentPage} setAppliedQuery={setAppliedQuery}></PropertyFilters>
             <div>Showing {properties.length} of {total} properties</div>
             <div>No properties available! Try searching for something else!</div>
             </>
@@ -134,7 +149,7 @@ function ListingsPage() {
         {!loadingState && !errorState && properties.length > 0 && isPaginationHidden && (
             <>
 
-            <PropertyFilters query={query} setQuery={setQuery} setSearchTrigger={setSearchTrigger} setCurrentPage={setCurrentPage}></PropertyFilters>
+            <PropertyFilters query={query} setQuery={setQuery} setSearchTrigger={setSearchTrigger} setCurrentPage={setCurrentPage} setAppliedQuery={setAppliedQuery}></PropertyFilters>
 
             <div>Showing {(currentPage - 1) * itemsPerPage + 1}-{properties.length} of {total} properties</div>
             
@@ -170,7 +185,7 @@ function ListingsPage() {
         {!loadingState && !errorState && properties.length > 0 && !isPaginationHidden && (
             <>
 
-            <PropertyFilters query={query} setQuery={setQuery} setSearchTrigger={setSearchTrigger} setCurrentPage={setCurrentPage}></PropertyFilters>
+            <PropertyFilters query={query} setQuery={setQuery} setSearchTrigger={setSearchTrigger} setCurrentPage={setCurrentPage} setAppliedQuery={setAppliedQuery}></PropertyFilters>
 
             <div>Showing {(currentPage - 1) * itemsPerPage + 1}-{((currentPage - 1) * itemsPerPage + properties.length)} of {total} properties</div>
             

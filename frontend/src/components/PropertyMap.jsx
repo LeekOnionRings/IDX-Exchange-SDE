@@ -1,6 +1,6 @@
 function PropertyMap( {lati, longi} ) {
 
-    if(lati == null || longi == null || lati === "" || longi === "") {
+    if(lati == null || longi == null || lati === "" || longi === "" || Number(lati) === 0 || Number(longi) === 0) {
         return null;
     }
     const latitude = lati;

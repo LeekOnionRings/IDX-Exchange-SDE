@@ -17,9 +17,7 @@ function PropertyDetailPage() {
 
     useEffect(() => {
 
-        if(property) {
-            return;
-        }
+        let ignore = false;
 
         async function loadFunction() {
             try {
@@ -27,29 +25,45 @@ function PropertyDetailPage() {
                 setLoadingState(true);
                 setErrorState(null);
         
-                //Retrieves property detail
-                const data = await fetchPropertyDetail(id);
-                if(!data) {
-                    throw new Error("No data returned from fetchPropertyDetail!");
-                }
+                //Retrieves property detail if it wasn't passed through navigation 
+                if(!property) {
+                    const data = await fetchPropertyDetail(id);
 
+                    if(!data) {
+                        throw new Error("No data returned from fetchPropertyDetail!");
+                    }
+
+                    if(!ignore) {
+                        setProperty(data);
+                    }
+                }
+                
                 //Retrieves open house information
                 const openHouseData = await fetchOpenHouses(id);
                 if(!openHouseData) {
                     throw new Error("No data returned from fetchOpenHouses!");
                 }
-                
-                setProperty(data);
-                setOpenhouse(openHouseData);
+
+                if(!ignore) {
+                    setOpenhouse(openHouseData);
+                }
         
             } catch(error) {
-                setErrorState("Can't load property details :(", error);
+                if(!ignore) {
+                    setErrorState("Can't load property details :(", error);
+                }
             } finally {
-                setLoadingState(false);
+                if(!ignore) {
+                    setLoadingState(false);
+                }
             }
         }   
                 
         loadFunction();
+
+        return () => {
+            ignore = true;
+        };
 
     }, [id, property]);
 
@@ -73,8 +87,8 @@ function PropertyDetailPage() {
                 <div className="property-text-padding pl-5 pr-5">
                     <div className="property-price-and-address mt-10 text-2xl text-center">
                         <div className="text-left inline-block">
-                            <div>Price: ${property.L_SystemPrice}</div>
-                            <div>Address: {property.L_Address}</div> 
+                            <div>Price: ${property.L_SystemPrice || "N/A"}</div>
+                            <div>Address: {property.L_Address || "N/A"}</div> 
                         </div>
                     </div>
 

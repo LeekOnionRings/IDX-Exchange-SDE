@@ -1,4 +1,3 @@
-import React from 'react';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import Pagination from './Pagination';
 
@@ -10,7 +9,7 @@ const makeProps = ({ currentPage, totalPages, onPageChange, setIsPaginationHidde
 });
 
 const scrollToSpy = jest.fn();
-global.scrollTo = scrollToSpy;
+window.scrollTo = scrollToSpy;
 
 
 test("First page", () => {
@@ -110,7 +109,7 @@ test("Middle page", () => {
 
     //Next arrow goes to page 6
     fireEvent.click(screen.getByText(">"));
-    global.scrollTo = jest.fn();
+    window.scrollTo = jest.fn();
     expect(onPageChange).toHaveBeenCalledWith(6);
 
 })

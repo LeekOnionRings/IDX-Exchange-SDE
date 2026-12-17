@@ -24,10 +24,9 @@ function OpenHouseDisplay({ openhouse }) {
     }
 
     //Parsing all_data string for open house remarks
-    let allDataArray = [];
     let remarks = "";
     try {
-        allDataArray = JSON.parse(openhouse.all_data ?? "[]");
+        const allDataArray = JSON.parse(openhouse.all_data ?? "[]");
         remarks = allDataArray.OpenHouseRemarks;
     } catch(e) {
         console.error("Invalid all_data JSON: ", e);

@@ -42,7 +42,7 @@ function ListingsPage() {
 
     //Pagination variables
     const [currentPage, setCurrentPage] = useState(1);
-    const [itemsPerPage] = useState(20);
+    const itemsPerPage = 20;
     const [isPaginationHidden, setIsPaginationHidden] = useState(false);
     const allPages = Math.ceil(total/itemsPerPage);
     
@@ -78,7 +78,7 @@ function ListingsPage() {
                 //Cleans query so empty filter values aren't sent to API
                 const cleanedQuery = Object.fromEntries(
                     Object.entries(appliedQuery).filter(
-                        ([key, value]) => 
+                        ([, value]) => 
                             value !== '' && 
                             value !== null && 
                             value !== undefined
@@ -116,7 +116,7 @@ function ListingsPage() {
             ignore = true;
         };
 
-    }, [searchTrigger, currentPage]);
+    }, [searchTrigger, currentPage, appliedQuery]);
 
 
     if(loadingState) return <div>LOADING...</div>

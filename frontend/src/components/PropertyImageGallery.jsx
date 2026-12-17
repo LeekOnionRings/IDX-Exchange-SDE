@@ -1,8 +1,8 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { ChevronLeft, ChevronRight } from "react-feather";
 
 
-function PropertyImageGallery({ property, images }) {
+function PropertyImageGallery({ images }) {
 
     const placeholderImage = "https://www.nist.gov/sites/default/files/images/2025/05/09/No%20Photo%20Available.png";
     const onImageError = (e) => {
@@ -30,12 +30,12 @@ function PropertyImageGallery({ property, images }) {
     const mainImage = photoArray[current] || placeholderImage;
 
     //Navigation buttons after opening lightbox
-    const prevButtonPressed = () => {
+    const prevButtonPressed = useCallback(() => {
         setCurrent((curr) => (curr === 0 ? imageCount - 1 : curr - 1));
-    }
-    const nextButtonPressed = () => {
+    }, [imageCount]);
+    const nextButtonPressed = useCallback(() => {
         setCurrent((curr) => (curr === imageCount - 1 ? 0 : curr + 1));
-    }
+    }, [imageCount]);
 
     useEffect(() => {
 
@@ -58,7 +58,7 @@ function PropertyImageGallery({ property, images }) {
             window.removeEventListener("keydown", handleKeyDown);
         };
 
-    }, [isLightboxOpen, current, imageCount])
+    }, [isLightboxOpen, imageCount, nextButtonPressed, prevButtonPressed])
 
 
     return(

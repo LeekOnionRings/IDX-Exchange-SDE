@@ -51,7 +51,7 @@ function PropertyDetailPage() {
                 
         loadFunction();
 
-    }, [id]);
+    }, [id, property]);
 
 
     if(loadingState) return <div>LOADING...</div>
@@ -68,7 +68,7 @@ function PropertyDetailPage() {
 
             <div className="whole-property-details-page bg-rose-200 text-black">
 
-                <PropertyImageGallery property={property} images={property.L_Photos}></PropertyImageGallery>
+                <PropertyImageGallery images={property.L_Photos}></PropertyImageGallery>
 
                 <div className="property-text-padding pl-5 pr-5">
                     <div className="property-price-and-address mt-10 text-2xl text-center">

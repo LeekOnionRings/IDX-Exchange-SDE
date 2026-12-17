@@ -158,7 +158,7 @@ function ListingsPage() {
 
                         let photoArray = [];
                         try{
-                            photoArray = JSON.parse(prop.L_Photos ?? "[]");
+                            photoArray = JSON.parse(prop.L_Photos || "[]");
                             photoArray = photoArray.filter(
                                 (src) => typeof src === "string" && !src.includes("DOCUMENT-Pdf")
                             );
@@ -194,7 +194,7 @@ function ListingsPage() {
 
                         let photoArray = [];
                         try{
-                            photoArray = JSON.parse(prop.L_Photos ?? "[]");
+                            photoArray = JSON.parse(prop.L_Photos || "[]");
                             photoArray = photoArray.filter(
                                 (src) => typeof src === "string" && !src.includes("DOCUMENT-Pdf")
                             );

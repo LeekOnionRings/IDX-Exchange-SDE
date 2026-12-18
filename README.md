@@ -19,15 +19,9 @@ Features:
 - Backend Testing     [Jest, Supertest]               [30.5.2, 7.3.2]
 
 
-# Application Architecture
-[To be added]
-
 # Prerequisites
 Before installing the application, ensure the following software is installed:
-Node.js and npm
-Docker Desktop
-Git
-MySQL Workbench (optional, for database inspection)
+Node.js and npm, Docker Desktop, Git, MySQL Workbench (optional, for database inspection)
 
 
 # Local Installation and Setup
@@ -53,13 +47,12 @@ docker exec -i idx-mysql-local mysql -u root -prootpass rets < rets_property.sql
 
 Import open house data
 ```bash
-docker exec -i idx-mysql-local mysql -uroot -prootpass rets < rets_openhouse.sql
+docker exec -i idx-mysql-local mysql -u root -prootpass rets < rets_openhouse.sql
 ```
 
 Note: Ensure the MYSQL container is running before importing
 
-Step 3: Backend Setup
-Install Backend Dependencies
+Step 3: Backend Setup - Install Backend Dependencies
 ```bash
 cd backend
 npm install
@@ -82,8 +75,7 @@ npm run dev
 
 The backend server will run on http://localhost:5000
 
-Step 4: Frontend Setup
-Install frontend Dependencies
+Step 4: Frontend Setup - Install frontend Dependencies
 ```bash
 cd frontend
 npm install
@@ -242,28 +234,74 @@ Error Responses:
 
 
 # Database Schema
-[To be added]
+The application uses two primary database tables: rets_property and rets_openhouse. These tables store real estate listing information and their associated open house schedules.
+
+## rets_property
+The `rets_property` table stores information about individual real estate listings. Each property is uniquely identified by its `L_ListingID`, which is also used to retrieve its associated open house information.
+
+| Column | Description |
+|---|---|
+| `L_ListingID` | Unique identifier for a property listing. Used to retrieve individual properties and link open houses to their associated property. |
+| `L_SystemPrice` | Current listing price of the property. |
+| `L_Address` | Street address of the property. |
+| `L_City` | City where the property is located. |
+| `L_State` | State where the property is located. |
+| `L_Zip` | ZIP code of the property. |
+| `L_Keyword2` | Number of bedrooms. |
+| `LM_Dec_3` | Number of bathrooms. |
+| `LM_Int2_3` | Property square footage. |
+| `L_Photos` | JSON-formatted string containing URLs for the property's images. |
+| `YearBuilt` | Year the property was constructed. |
+| `L_Remarks` | Description of the property. |
+| `L_Type_` | Type or category of property. |
+| `L_Status` | Current listing status. |
+| `LotSizeAcres` | Size of the property lot in acres. |
+| `StoriesTotal` | Total number of stories in the property. |
+| `Heating` | Heating information. |
+| `Cooling` | Cooling information. |
+| `ListAgentFullName` | Full name of the listing agent. |
+| `LO1_OrganizationName` | Name of the real estate organization associated with the listing. |
+| `LMD_MP_Latitude` | Geographic latitude coordinate of the property. |
+| `LMD_MP_Longitude` | Geographic longitude coordinate of the property. |
+| `OnMarketDate` | Date the property was listed on the market. |
+
+## rets_openhouse
+The `rets_openhouse` table stores scheduled open house events associated with individual property listings.
+
+| Column | Description |
+|---|---|
+| `L_ListingID` | Identifies the property associated with the open house event. Links to `rets_property.L_ListingID`. |
+| `OpenHouseDate` | Date when the open house is scheduled to take place. |
+| `OH_StartTime` | Scheduled starting time of the open house. |
+| `all_data` | JSON object containing the complete original feed record, including additional information such as `OpenHouseRemarks`. |
 
 
 # Testing
 The project uses Jest for automated testing.
 
 **Backend Tests**
+```bash
 cd backend
 npm run test
+```
 
 **Frontend Tests**
+```bash
 cd frontend
 npm test
+```
 
 **Test Coverage**
 The target coverage for critical backend routes and frontend components is at least 70%.
 
 
 # Known Issues
-[To be added]
+- Missing Property Images: Some property listings may not have available images or may contain broken image URLs. A placeholder image is displayed when an image cannot be loaded.
+- Incomplete Property Information: Certain property listings may have missing information, such as bedrooms, bathrooms, or square footage. Missing values are displayed as "N/A".
+- Some fields, such as L_Photos, are stored in JSON format and require parsing before they can be displayed. Invalid JSON data may prevent images from displaying correctly.
+- Map Availability: Property maps are only displayed when valid latitude and longitude coordinates are available.
 
 
 # Future Improvements
-[To be added]
+- UX/UI improvements, especially on error pages. The only way to go back for now is through the back button.
 

@@ -33,7 +33,7 @@ cd IDX-Exchange-SDE
 
 Step 2: Start the Database
 ```bash
-docker run --name rets-mysql \
+docker run --name idx-mysql-local \
   -e MYSQL_ROOT_PASSWORD=your_password \
   -e MYSQL_DATABASE=rets \
   -p 3306:3306 \
@@ -42,15 +42,15 @@ docker run --name rets-mysql \
 
 Import property data
 ```bash
-docker exec -i idx-mysql-local mysql -u root -prootpass rets < rets_property.sql
+docker exec -i idx-mysql-local mysql -u root -pyour_pass rets < rets_property.sql
 ```
 
 Import open house data
 ```bash
-docker exec -i idx-mysql-local mysql -u root -prootpass rets < rets_openhouse.sql
+docker exec -i idx-mysql-local mysql -u root -pyour_pass rets < rets_openhouse.sql
 ```
 
-Note: Ensure the MYSQL container is running before importing
+Note: Ensure the MYSQL container is running before and make sure the files are actually in the repository root.
 
 Step 3: Backend Setup - Install Backend Dependencies
 ```bash
@@ -58,12 +58,12 @@ cd backend
 npm install
 ```
 
-Navigate to the backend directory and create a backend/.env file to configure nevironemnt variables
+Navigate to the backend directory and create a backend/.env file to configure environemnt variables
 ```bash
 DB_HOST=127.0.0.1
 DB_PORT=3306
 DB_USER=root
-DB_PASSWORD=any_password
+DB_PASSWORD=your_pass
 DB_NAME=rets
 PORT=5000
 ```
@@ -291,8 +291,7 @@ cd frontend
 npm test
 ```
 
-**Test Coverage**
-The target coverage for critical backend routes and frontend components is at least 70%.
+**Test Coverage** - The target coverage for critical backend routes and frontend components is at least 70%.
 
 
 # Known Issues

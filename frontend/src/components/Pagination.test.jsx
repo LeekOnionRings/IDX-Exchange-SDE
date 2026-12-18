@@ -1,174 +1,132 @@
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import Pagination from './Pagination';
 
-const makeProps = ({ currentPage, totalPages, onPageChange, setIsPaginationHidden }) => ({
-    currentPage,
-    totalPages,
-    onPageChange,
-    setIsPaginationHidden
+
+describe("Pagination Component", () => {
+
+    let onPageChange;
+    let setIsPaginationHidden;
+
+    beforeEach(() => {
+        onPageChange = jest.fn();
+        setIsPaginationHidden = jest.fn();
+
+        window.scrollTo = jest.fn();
+    });
+
+
+    test("renders first, middle, and last pages", () => {
+        render(
+            <Pagination
+                currentPage={3}
+                totalPages={5}
+                onPageChange={onPageChange}
+                setIsPaginationHidden={setIsPaginationHidden}
+            />
+        );
+
+        expect(screen.getByText("1")).toBeInTheDocument();
+        expect(screen.getByText("2")).toBeInTheDocument();
+        expect(screen.getByText("3")).toBeInTheDocument();
+        expect(screen.getByText("4")).toBeInTheDocument();
+        expect(screen.getByText("5")).toBeInTheDocument();
+    });
+
+
+    test("ellipsis rendering", () => {
+        render(
+            <Pagination
+                currentPage={5}
+                totalPages={10}
+                onPageChange={onPageChange}
+                setIsPaginationHidden={setIsPaginationHidden}
+            />
+        );
+
+        const ellipses = screen.getAllByText("...");
+        expect(ellipses).toHaveLength(2);
+    });
+
+
+    test("clicking a page number calls onPageChange", () => {
+        render(
+            <Pagination
+                currentPage={2}
+                totalPages={5}
+                onPageChange={onPageChange}
+                setIsPaginationHidden={setIsPaginationHidden}
+            />
+        );
+
+        fireEvent.click(screen.getByText("3"));
+
+        expect(onPageChange).toHaveBeenCalledWith(3);
+        expect(window.scrollTo).toHaveBeenCalledWith(0, 0);
+    });
+
+
+    test("navigates to the previous and next pages", () => {
+        render(
+            <Pagination
+                currentPage={3}
+                totalPages={5}
+                onPageChange={onPageChange}
+                setIsPaginationHidden={setIsPaginationHidden}
+            />
+        );
+
+        fireEvent.click(screen.getByText("<"));
+        expect(onPageChange).toHaveBeenCalledWith(2);
+
+        fireEvent.click(screen.getByText(">"));
+        expect(onPageChange).toHaveBeenCalledWith(4);
+    });
+
+
+    test("arrows disabled when at first or last page", () => {
+        const { rerender } = render(
+            <Pagination
+                currentPage={1}
+                totalPages={10}
+                onPageChange={onPageChange}
+                setIsPaginationHidden={setIsPaginationHidden}
+            />
+        );
+
+        //When at page 1, < should not be called
+        fireEvent.click(screen.getByText("<"));
+        expect(onPageChange).not.toHaveBeenCalled();
+
+        //Update to the last page
+        rerender(
+            <Pagination
+                currentPage={10}
+                totalPages={10}
+                onPageChange={onPageChange}
+                setIsPaginationHidden={setIsPaginationHidden}
+            />
+        );
+
+        //When at the last page, > should not be called
+        fireEvent.click(screen.getByText(">"));
+        expect(onPageChange).not.toHaveBeenCalled();
+    });
+
+
+    test("pagination hidden when totalPages is 1", () => {
+        render(
+            <Pagination
+                currentPage={1}
+                totalPages={1}
+                onPageChange={onPageChange}
+                setIsPaginationHidden={setIsPaginationHidden}
+            />
+        );
+
+        expect(setIsPaginationHidden).toHaveBeenCalledWith(true);
+        expect(screen.getByText("1")).toBeInTheDocument();
+        expect(screen.queryByText("...")).not.toBeInTheDocument();
+    });
+
 });
-
-const scrollToSpy = jest.fn();
-window.scrollTo = scrollToSpy;
-
-
-test("First page", () => {
-
-    const onPageChange = jest.fn();
-    const setIsPaginationHidden = jest.fn();
-
-    render(
-        <Pagination
-            {...makeProps({
-                currentPage: 1,
-                totalPages: 10,
-                onPageChange,
-                setIsPaginationHidden
-            })}
-        />
-    )
-
-    expect(screen.getByText("1")).toBeInTheDocument();
-    expect(screen.getByText("2")).toBeInTheDocument();
-    expect(screen.getByText("...")).toBeInTheDocument();
-    expect(screen.getByText("10")).toBeInTheDocument();
-
-    //Previous arrow will be disabled
-    fireEvent.click(screen.getByText("<"));
-    expect(onPageChange).not.toHaveBeenCalled();
-
-    //Next arrow goes to page 2
-    fireEvent.click(screen.getByText(">"));
-    expect(scrollToSpy).toHaveBeenCalled();
-    expect(onPageChange).toHaveBeenCalledWith(2);
-
-});
-
-
-test("Last page", () => {
-
-    const onPageChange = jest.fn();
-    const setIsPaginationHidden = jest.fn();
-
-    render(
-        <Pagination
-            {...makeProps({
-                currentPage: 10,
-                totalPages: 10,
-                onPageChange,
-                setIsPaginationHidden
-            })}
-        />
-    )
-
-    expect(screen.getByText("1")).toBeInTheDocument();
-    expect(screen.getByText("...")).toBeInTheDocument();
-    expect(screen.getByText("9")).toBeInTheDocument();
-    expect(screen.getByText("10")).toBeInTheDocument();
-
-    //Next arrow will be disabled
-    fireEvent.click(screen.getByText(">"));
-    expect(onPageChange).not.toHaveBeenCalled();
-
-    //Previous arrow goes to page 9
-    fireEvent.click(screen.getByText("<"));
-    expect(scrollToSpy).toHaveBeenCalled();
-    expect(onPageChange).toHaveBeenCalledWith(9);
-
-});
-
-
-test("Middle page", () => {
-
-    const onPageChange = jest.fn();
-    const setIsPaginationHidden = jest.fn();
-
-    render(
-        <Pagination
-            {...makeProps({
-                currentPage: 5,
-                totalPages: 24,
-                onPageChange,
-                setIsPaginationHidden
-            })}
-        />
-    )
-
-    expect(screen.getByText("1")).toBeInTheDocument();
-    waitFor(() => (expect.getByText("...")).toBeInTheDocument());
-    expect(screen.getByText("4")).toBeInTheDocument();
-    expect(screen.getByText("5")).toBeInTheDocument();
-    expect(screen.getByText("6")).toBeInTheDocument();
-    waitFor(() => (expect.getByText("...")).toBeInTheDocument());
-    expect(screen.getByText("24")).toBeInTheDocument();
-
-    //Previous arrow goes to page 4
-    fireEvent.click(screen.getByText("<"));
-    expect(scrollToSpy).toHaveBeenCalled();
-    expect(onPageChange).toHaveBeenCalledWith(4);
-
-    //Next arrow goes to page 6
-    fireEvent.click(screen.getByText(">"));
-    window.scrollTo = jest.fn();
-    expect(onPageChange).toHaveBeenCalledWith(6);
-
-})
-
-
-test("Clicking a page number", () => {
-
-    const onPageChange = jest.fn();
-    const setIsPaginationHidden = jest.fn();
-
-    render(
-        <Pagination
-            {...makeProps({
-                currentPage: 1,
-                totalPages: 20,
-                onPageChange,
-                setIsPaginationHidden
-            })}
-        />
-    )
-
-    expect(screen.getByText("1")).toBeInTheDocument();
-    expect(screen.getByText("2")).toBeInTheDocument();
-    expect(screen.getByText("...")).toBeInTheDocument();
-    expect(screen.getByText("20")).toBeInTheDocument();
-
-    //Go to page 2 after clicking on page 2 
-    fireEvent.click(screen.getByText("2"));
-    expect(scrollToSpy).toHaveBeenCalled();
-    expect(onPageChange).toHaveBeenCalledWith(2);
-
-})
-
-
-test("Ellipsis rendering", () => {
-
-    const onPageChange = jest.fn();
-    const setIsPaginationHidden = jest.fn();
-
-    render(
-        <Pagination
-            {...makeProps({
-                currentPage: 15,
-                totalPages: 30,
-                onPageChange,
-                setIsPaginationHidden
-            })}
-        />
-    )
-
-    expect(screen.getByText("1")).toBeInTheDocument();
-    waitFor(() => (expect.getByText("...")).toBeInTheDocument());
-    expect(screen.getByText("14")).toBeInTheDocument();
-    expect(screen.getByText("15")).toBeInTheDocument();
-    expect(screen.getByText("16")).toBeInTheDocument();
-    waitFor(() => (expect.getByText("...")).toBeInTheDocument());
-    expect(screen.getByText("30")).toBeInTheDocument();
-
-
-})
-
 

@@ -98,6 +98,7 @@ The frontend will run on http://localhost:3000
 
 
 # Project Structure
+```text
 IDX-Exchange-SDE/
 ├── .github/
 │   └── pull_request_template.md
@@ -118,10 +119,11 @@ IDX-Exchange-SDE/
 │   ├── vite.config.js
 │   └── package.json
 └── README.md
+```
 
 
 # API Reference
-**API Health Check**
+## API Health Check
 Base URL: http://localhost:PORT/api/health
 
 Endpoint:
@@ -167,7 +169,7 @@ Implementation Details:
 
 Note: This endpoint is intended for monitoring API availability and verifying database connectivity without retrieving or modifying application data.
 
-**Properties List**
+## Properties List
 Base URL: http://localhost:PORT/api/properties
 
 Endpoints:

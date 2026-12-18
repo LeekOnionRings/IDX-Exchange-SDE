@@ -34,7 +34,7 @@ cd IDX-Exchange-SDE
 Step 2: Start the Database
 ```bash
 docker run --name idx-mysql-local \
-  -e MYSQL_ROOT_PASSWORD=your_password \
+  -e MYSQL_ROOT_PASSWORD=your_pass \
   -e MYSQL_DATABASE=rets \
   -p 3306:3306 \
   -d mysql:8.0

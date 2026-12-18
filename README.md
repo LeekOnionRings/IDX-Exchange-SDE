@@ -3,7 +3,7 @@
 # Project Overview
 This is a property listing application that allows users to browse, search, filter, and sort real estate listings.
 
-Features
+Features:
 - Property search with filters (city, price range, beds baths)
 - Option to sort by price, date listed, square feet, or beds
 - Pagination with ellipsus and previous/next arrows
@@ -11,13 +11,12 @@ Features
 
 
 # Technology Stack
-Category            Technology                      Version
-Frontend            [React, Tailwind CSS, Vite]     [19.3.1, 4.3.3, 8.3.4]
-Backend             [Node.js, Express]              [22.13.0, 5.2.1]
-Database            [MySQL]                         [8.4.11]
-Database management [Docker]                        [29.9.3]
-Frontend Testing    [Jest]                          [30.5.2]
-Backend Testing     [Jest, Supertest]               [30.5.2, 7.3.2]
+- Frontend            [React, Tailwind CSS, Vite]     [19.3.1, 4.3.3, 8.3.4]
+- Backend             [Node.js, Express]              [22.13.0, 5.2.1]
+- Database            [MySQL]                         [8.4.11]
+- Database management [Docker]                        [29.9.3]
+- Frontend Testing    [Jest]                          [30.5.2]
+- Backend Testing     [Jest, Supertest]               [30.5.2, 7.3.2]
 
 
 # Application Architecture
@@ -33,49 +32,67 @@ MySQL Workbench (optional, for database inspection)
 
 # Local Installation and Setup
 Step 1: Clone the Repository
-```git clone https://github.com/LeekOnionRings/IDX-Exchange-SDE.git
-cd IDX-Exchange-SDE```
+```bash
+git clone https://github.com/LeekOnionRings/IDX-Exchange-SDE.git
+cd IDX-Exchange-SDE
+```
 
 Step 2: Start the Database
-```docker run --name rets-mysql \
+```bash
+docker run --name rets-mysql \
   -e MYSQL_ROOT_PASSWORD=your_password \
   -e MYSQL_DATABASE=rets \
   -p 3306:3306 \
-  -d mysql:8.0```
+  -d mysql:8.0
+```
 
 Import property data
-```docker exec -i idx-mysql-local mysql -u root -prootpass rets < rets_property.sql```
+```bash
+docker exec -i idx-mysql-local mysql -u root -prootpass rets < rets_property.sql
+```
 
 Import open house data
-```docker exec -i idx-mysql-local mysql -uroot -prootpass rets < rets_openhouse.sql```
+```bash
+docker exec -i idx-mysql-local mysql -uroot -prootpass rets < rets_openhouse.sql
+```
 
 Note: Ensure the MYSQL container is running before importing
 
 Step 3: Backend Setup
 Install Backend Dependencies
-```cd backend
-npm install```
+```bash
+cd backend
+npm install
+```
 
 Navigate to the backend directory and create a backend/.env file to configure nevironemnt variables
-```DB_HOST=127.0.0.1
+```bash
+DB_HOST=127.0.0.1
 DB_PORT=3306
 DB_USER=root
 DB_PASSWORD=any_password
 DB_NAME=rets
-PORT=5000```
+PORT=5000
+```
 
 Start the backend
-```npm run dev```
+```bash
+npm run dev
+```
 
 The backend server will run on http://localhost:5000
 
 Step 4: Frontend Setup
 Install frontend Dependencies
-```cd frontend
-npm install```
+```bash
+cd frontend
+npm install
+```
 
 Start the frontend
-```npm start```
+```bash
+npm start
+```
 
 The frontend will run on http://localhost:3000
 
@@ -107,9 +124,8 @@ IDX-Exchange-SDE/
 **API Health Check**
 Base URL: http://localhost:PORT/api/health
 
-Endpoint
-Method	    Endpoint	    Description
-GET	        /api/health	    Check API health and verify database connectivity.
+Endpoint:
+- GET /api/health	    (Check API health and verify database connectivity)
 
 Example Requests:
 ```GET /api/health```
@@ -117,19 +133,23 @@ Example Requests:
 Example Responses:
 Healthy API (200 OK)
 Returned when the API is running and successfully connects to the database.
-```json
+```bash
+json
 {
   "status": "ok",
   "database": "connected"
-}```
+}
+```
 
 Database Connection Failure (500 Internal Server Error)
 Returned when the database connection or query fails.
-```json
+```bash
+json
 {
   "status": "error",
   "database": "disconnected"
-}```
+}
+```
 
 Response Fields:
 - status	    (Overall API health status (ok or error))
@@ -164,14 +184,17 @@ Query Parameters:
 - sortOrder	            (ASC or DESC (default: ASC))
 
 Example Requests:
-```GET /api/properties?city=Irvine&minPrice=200000&beds=3&limit=10 
+```bash
+GET /api/properties?city=Irvine&minPrice=200000&beds=3&limit=10 
 GET /api/properties/123456
-GET /api/properties/123456/openhouses```
+GET /api/properties/123456/openhouses
+```
 
 Example Responses:
 
 Properties (200 OK)
-```json
+```bash
+json
 {
   "total": 42,
   "limit": 10,
@@ -183,18 +206,22 @@ Properties (200 OK)
       "L_SystemPrice": 250000
     }
   ]
-}```
+}
+```
 
 Single Property (200 OK)
-```json
+```bash
+json
 {
   "L_ListingID": "123456",
   "L_City": "Irvine",
   "L_SystemPrice": 250000
-}```
+}
+```
 
 Open Houses (200 OK)
-```json
+```bash
+json
 [
   {
     "L_ListingID": "123456",
@@ -203,7 +230,8 @@ Open Houses (200 OK)
     "OH_EndTime": "13:00:00",
     "all_data": "{\OpenHouseRemarks\}": "\Lovely house!\"
   }
-]```
+]
+```
 
 Error Responses:
 - 400 (Invalid ID or query parameter)
